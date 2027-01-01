@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Icpc on Sabuj Jana</title>
+		<link>https://janasabuj.github.io/tags/icpc/</link>
+		<description>Recent content in Icpc on Sabuj Jana</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+			<copyright>Copyright © 2023, Sabuj Jana.</copyright>
+		
+		
+			<lastBuildDate>Fri, 07 Jan 2022 11:18:34 +0530</lastBuildDate>
+		
+			<atom:link href="https://janasabuj.github.io/tags/icpc/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>ICPC Swag — Team Bruteforce</title>
+				<link>https://janasabuj.github.io/posts/icpc/</link>
+				<pubDate>Fri, 07 Jan 2022 11:18:34 +0530</pubDate>
+				<guid>https://janasabuj.github.io/posts/icpc/</guid>
+				<description>&lt;p&gt;Our ICPC team &lt;strong&gt;Bruteforce&lt;/strong&gt; — Rishik Varma, Jatin Singh and me were able to quality for the &lt;strong&gt;ACM ICPC Amritapuri Regionals&lt;/strong&gt; and secure a rank of 264 (College rank 2) and the ACM ICPC Gwalior-Pune regionals with a rank of 200(College rank 2) .&lt;/p&gt;&#xA;&lt;p&gt;I blogged about the experience &lt;a href=&#34;https://medium.com/@SabujJanaCodes/icpc-swag-team-bruteforce-ffeaff25fffa&#34;&gt;here&lt;/a&gt; on Medium.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

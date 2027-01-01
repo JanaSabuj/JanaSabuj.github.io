@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Intro on Sabuj Jana</title>
+		<link>https://janasabuj.github.io/tags/intro/</link>
+		<description>Recent content in Intro on Sabuj Jana</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+			<copyright>Copyright © 2023, Sabuj Jana.</copyright>
+		
+		
+			<atom:link href="https://janasabuj.github.io/tags/intro/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Sabuj Jana - Personal Space on the Internet</title>
+				<link>https://janasabuj.github.io/</link>
+				<pubDate>Sun, 09 Apr 2023 08:13:06 +0530</pubDate>
+				<guid>https://janasabuj.github.io/</guid>
+				<description>&lt;p&gt;Hello, My name is &lt;em&gt;Sabuj&lt;/em&gt; (translates to &lt;em&gt;green&lt;/em&gt; in Bengali). Welcome to my personal space in the vast Internet !&lt;/p&gt;&#xA;&lt;p&gt;I work as a Software Engineer in &lt;a href=&#34;https://www.flipkart.com/&#34;&gt;Flipkart&lt;/a&gt; and love experimenting with technology, especially &lt;em&gt;cloud native&lt;/em&gt;. I like to share my thoughts and coding experiments through tech &lt;a href=&#34;https://janasabuj.github.io/posts/&#34; title=&#34;Blogs&#34;&gt;blogs&lt;/a&gt; on &lt;em&gt;Medium&lt;/em&gt;. Talk to me up about: &lt;em&gt;linux, networks, systems, elb, golang, cloud, kuberentes, istio, cilium, docker, c++ etc.&lt;/em&gt;&lt;/p&gt;&#xA;&lt;p&gt;I live in &lt;em&gt;India&lt;/em&gt;, currently exploring the tech-driven city of &lt;em&gt;Bengaluru&lt;/em&gt;. I am originally from &lt;em&gt;Kolkata&lt;/em&gt;, having studied engineering at &lt;em&gt;Jadavpur University&lt;/em&gt; and am always up for some coveted &lt;em&gt;&amp;ldquo;adda&amp;rdquo;&lt;/em&gt;. I like travelling and would love to set my footprint on &lt;em&gt;every&lt;/em&gt; corner of the &lt;em&gt;World&lt;/em&gt; someday.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

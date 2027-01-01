@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Swag on Sabuj Jana</title>
+		<link>https://janasabuj.github.io/tags/swag/</link>
+		<description>Recent content in Swag on Sabuj Jana</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+			<copyright>Copyright © 2023, Sabuj Jana.</copyright>
+		
+		
+			<lastBuildDate>Tue, 25 Jan 2022 11:22:20 +0530</lastBuildDate>
+		
+			<atom:link href="https://janasabuj.github.io/tags/swag/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Amazon 6 Month Internship</title>
+				<link>https://janasabuj.github.io/posts/amz6m/</link>
+				<pubDate>Tue, 25 Jan 2022 11:22:20 +0530</pubDate>
+				<guid>https://janasabuj.github.io/posts/amz6m/</guid>
+				<description>&lt;p&gt;I have received a 6-month SDE Internship offer from &lt;strong&gt;Amazon&lt;/strong&gt;, the FAANG tech goliath, starting from Jan 2022.&lt;/p&gt;&#xA;&lt;p&gt;It was a surreal experience and I blogged about it &lt;a href=&#34;https://medium.com/@SabujJanaCodes/amazon-6m-internship-cdd89f6a5431&#34;&gt;here&lt;/a&gt; on Medium.&lt;/p&gt;</description>
+			</item>
+			<item>
+				<title>ICPC Swag — Team Bruteforce</title>
+				<link>https://janasabuj.github.io/posts/icpc/</link>
+				<pubDate>Fri, 07 Jan 2022 11:18:34 +0530</pubDate>
+				<guid>https://janasabuj.github.io/posts/icpc/</guid>
+				<description>&lt;p&gt;Our ICPC team &lt;strong&gt;Bruteforce&lt;/strong&gt; — Rishik Varma, Jatin Singh and me were able to quality for the &lt;strong&gt;ACM ICPC Amritapuri Regionals&lt;/strong&gt; and secure a rank of 264 (College rank 2) and the ACM ICPC Gwalior-Pune regionals with a rank of 200(College rank 2) .&lt;/p&gt;&#xA;&lt;p&gt;I blogged about the experience &lt;a href=&#34;https://medium.com/@SabujJanaCodes/icpc-swag-team-bruteforce-ffeaff25fffa&#34;&gt;here&lt;/a&gt; on Medium.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

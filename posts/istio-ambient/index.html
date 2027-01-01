@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en-us">
+
+<head>
+  <meta http-equiv="X-Clacks-Overhead" content="GNU Terry Pratchett" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="shortcut icon" href="https://janasabuj.github.io/images/favicon.png" />
+<title>Touring the Kubernetes Istio Ambient Mesh — Part 1: Setup, ZTunnel | Sabuj Jana</title>
+<meta name="title" content="Touring the Kubernetes Istio Ambient Mesh — Part 1: Setup, ZTunnel" />
+<meta name="description" content="Recently, I have been working a lot with Istio Service Mesh in Flipkart.Now that Istio Ambient Mesh has been released, it was high time that I do my bit of self-exploration of the same, before moving ahead with it in Production. The long weekend seemed perfect for this :)
+In this blog, we setup our home kubernetes cluster and start exploring the Istio ambient mesh. The focal point of this new dataplane mode is that it is a sidecar-less model and hence the fat cash savings we have against compute power and cloud bills." />
+<meta name="keywords" content="kubernetes,istio,ambient,ztunnel,waypoint,golang,docker,cloud,medium," />
+
+
+<meta property="og:url" content="https://janasabuj.github.io/posts/istio-ambient/">
+	<meta property="og:site_name" content="Sabuj Jana">
+	<meta property="og:title" content="Touring the Kubernetes Istio Ambient Mesh — Part 1: Setup, ZTunnel">
+	<meta property="og:description" content="Recently, I have been working a lot with Istio Service Mesh in Flipkart.Now that Istio Ambient Mesh has been released, it was high time that I do my bit of self-exploration of the same, before moving ahead with it in Production. The long weekend seemed perfect for this :)
+In this blog, we setup our home kubernetes cluster and start exploring the Istio ambient mesh. The focal point of this new dataplane mode is that it is a sidecar-less model and hence the fat cash savings we have against compute power and cloud bills.">
+	<meta property="og:locale" content="en_us">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="posts">
+		<meta property="article:published_time" content="2024-06-16T19:39:33+05:30">
+		<meta property="article:modified_time" content="2024-06-16T19:39:33+05:30">
+		<meta property="article:tag" content="Kubernetes">
+		<meta property="article:tag" content="Istio">
+		<meta property="article:tag" content="Ambient">
+		<meta property="article:tag" content="Ztunnel">
+		<meta property="article:tag" content="Waypoint">
+		<meta property="article:tag" content="Golang">
+		<meta property="og:image" content="https://janasabuj.github.io/images/share.png">
+
+
+
+
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:image" content="https://janasabuj.github.io/images/share.png">
+	<meta name="twitter:title" content="Touring the Kubernetes Istio Ambient Mesh — Part 1: Setup, ZTunnel">
+	<meta name="twitter:description" content="Recently, I have been working a lot with Istio Service Mesh in Flipkart.Now that Istio Ambient Mesh has been released, it was high time that I do my bit of self-exploration of the same, before moving ahead with it in Production. The long weekend seemed perfect for this :)
+In this blog, we setup our home kubernetes cluster and start exploring the Istio ambient mesh. The focal point of this new dataplane mode is that it is a sidecar-less model and hence the fat cash savings we have against compute power and cloud bills.">
+
+
+
+
+	<meta itemprop="name" content="Touring the Kubernetes Istio Ambient Mesh — Part 1: Setup, ZTunnel">
+	<meta itemprop="description" content="Recently, I have been working a lot with Istio Service Mesh in Flipkart.Now that Istio Ambient Mesh has been released, it was high time that I do my bit of self-exploration of the same, before moving ahead with it in Production. The long weekend seemed perfect for this :)
+In this blog, we setup our home kubernetes cluster and start exploring the Istio ambient mesh. The focal point of this new dataplane mode is that it is a sidecar-less model and hence the fat cash savings we have against compute power and cloud bills.">
+	<meta itemprop="datePublished" content="2024-06-16T19:39:33+05:30">
+	<meta itemprop="dateModified" content="2024-06-16T19:39:33+05:30">
+	<meta itemprop="wordCount" content="141">
+	<meta itemprop="image" content="https://janasabuj.github.io/images/share.png">
+	<meta itemprop="keywords" content="Kubernetes,Istio,Ambient,Ztunnel,Waypoint,Golang,Docker,Cloud,Medium">
+<meta name="referrer" content="no-referrer-when-downgrade" />
+
+  <style>
+  :root {
+    --width: 720px;
+    --font-main: Verdana, sans-serif;
+    --font-secondary: Verdana, sans-serif;
+    --font-scale: 1em;
+    --background-color: #fff;
+    --heading-color: #222;
+    --text-color: #444;
+    --link-color: #3273dc;
+    --visited-color: #8b6fcb;
+    --blockquote-color: #222;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --background-color: #01242e;
+      --heading-color: #eee;
+      --text-color: #ddd;
+      --link-color: #8cc2dd;
+      --visited-color: #8b6fcb;
+      --blockquote-color: #ccc;
+    }
+  }
+
+  body {
+    font-family: var(--font-secondary);
+    font-size: var(--font-scale);
+    margin: auto;
+    padding: 20px;
+    max-width: var(--width);
+    text-align: left;
+    background-color: var(--background-color);
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    line-height: 1.5;
+    color: var(--text-color);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-main);
+    color: var(--heading-color);
+  }
+
+  a {
+    color: var(--link-color);
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  nav a {
+    margin-right: 8px;
+  }
+
+  strong,
+  b {
+    color: var(--heading-color);
+  }
+
+  button {
+    margin: 0;
+    cursor: pointer;
+  }
+
+  time {
+    font-family: monospace;
+    font-style: normal;
+    font-size: 15px;
+  }
+
+  main {
+    line-height: 1.6;
+  }
+
+  table {
+    width: 100%;
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px dashed;
+  }
+
+  img {
+    max-width: 100%;
+  }
+
+  code {
+    font-family: monospace;
+    padding: 2px;
+    border-radius: 3px;
+  }
+
+  blockquote {
+    border-left: 1px solid #999;
+    color: var(--blockquote-color);
+    padding-left: 20px;
+    font-style: italic;
+  }
+
+  footer {
+    padding: 25px 0;
+    text-align: center;
+  }
+
+  .title:hover {
+    text-decoration: none;
+  }
+
+  .title h1 {
+    font-size: 1.5em;
+  }
+
+  .inline {
+    width: auto !important;
+  }
+
+  .highlight,
+  .code {
+    border-radius: 3px;
+    margin-block-start: 1em;
+    margin-block-end: 1em;
+    overflow-x: auto;
+  }
+
+  .highlight pre,
+  .code pre {
+    min-width: 100%;
+    width: max-content;
+  }
+
+   
+  ul.blog-posts {
+    list-style-type: none;
+    padding: unset;
+  }
+
+  ul.blog-posts li {
+    display: flex;
+  }
+
+  ul.blog-posts li span {
+    flex: 0 0 130px;
+  }
+
+  ul.blog-posts li a:visited {
+    color: var(--visited-color);
+  }
+
+</style>
+
+</head>
+
+<body>
+  <header><a href="/" class="title">
+  <h2>Sabuj Jana</h2>
+</a>
+<nav>
+<a href="/work/">Work</a>
+
+<a href="/posts">Blogs</a>
+
+</nav>
+</header>
+  <main>
+
+<content>
+  <p>Recently, I have been working a lot with Istio Service Mesh in Flipkart.Now that Istio Ambient Mesh has been released, it was high time that I do my bit of self-exploration of the same, before moving ahead with it in Production. The long weekend seemed perfect for this :)</p>
+<p>In this blog, we setup our home kubernetes cluster and start exploring the Istio ambient mesh. The focal point of this new dataplane mode is that it is a sidecar-less model and hence the fat cash savings we have against compute power and cloud bills.</p>
+<p>In Part 1, we explore the traffic flow via L4 ztunnel - a major component of ambient. In subsequent parts, we will explore more of L7 waypoint proxy.</p>
+<p>Blog has been stuffed with memes to enjoy the process :)</p>
+<p>Blog link: <a href="https://medium.com/@SabujJanaCodes/touring-the-kubernetes-istio-ambient-mesh-part-1-setup-ztunnel-c80336fcfb2d">https://medium.com/@SabujJanaCodes/touring-the-kubernetes-istio-ambient-mesh-part-1-setup-ztunnel-c80336fcfb2d</a></p>
+<p>GitHub Repo for manifests: <a href="https://github.com/JanaSabuj/istio-ambient-mesh-exploration">https://github.com/JanaSabuj/istio-ambient-mesh-exploration</a></p>
+
+</content>
+
+<p>
+  
+  <a href="https://janasabuj.github.io/tags/kubernetes/">#Kubernetes</a>
+  
+  <a href="https://janasabuj.github.io/tags/istio/">#Istio</a>
+  
+  <a href="https://janasabuj.github.io/tags/ambient/">#Ambient</a>
+  
+  <a href="https://janasabuj.github.io/tags/ztunnel/">#Ztunnel</a>
+  
+  <a href="https://janasabuj.github.io/tags/waypoint/">#Waypoint</a>
+  
+  <a href="https://janasabuj.github.io/tags/golang/">#Golang</a>
+  
+  <a href="https://janasabuj.github.io/tags/docker/">#Docker</a>
+  
+  <a href="https://janasabuj.github.io/tags/cloud/">#Cloud</a>
+  
+  <a href="https://janasabuj.github.io/tags/medium/">#Medium</a>
+  
+</p>
+
+  </main>
+  <footer>
+</footer>
+
+  
+</body>
+
+</html>
